@@ -1,0 +1,25 @@
+MISIÓN RUTH - ACTUALIZACIÓN
+
+Contenido:
+- src/main.jsx y src/style.css: reemplazar en el proyecto.
+- public/ruth-stitch-nuevo.jpg: nueva fotografía añadida a la galería.
+- supabase/actualizar-preguntas.sql: ejecutar UNA VEZ en Supabase SQL Editor para restaurar las cinco preguntas también en la configuración guardada.
+
+Pasos:
+1. Descomprime este ZIP.
+2. Copia src/main.jsx y src/style.css a las mismas rutas del proyecto, reemplazando los archivos anteriores.
+3. Copia public/ruth-stitch-nuevo.jpg dentro de public/.
+4. Ejecuta supabase/actualizar-preguntas.sql en Supabase.
+5. En GitHub, sube los tres archivos reemplazados/nuevo archivo y espera el despliegue de Render.
+
+Render:
+Build Command: npm install && npm run build
+Publish Directory: dist
+Root Directory: vacío.
+
+Se conservan las llamadas RPC existentes:
+get_mision_config, is_mision_admin, save_mision_progress y get_mision_progress.
+Las variables VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY y VITE_ADMIN_EMAIL deben seguir configuradas en Render.
+
+Nota:
+El progreso se guarda en localStorage y se sincroniza mediante las RPC existentes. La simulación de apertura usa el mismo progreso en esta versión; no uses la simulación para probar respuestas reales si no deseas modificar el avance local.
