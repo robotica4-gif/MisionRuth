@@ -1,0 +1,17 @@
+MISION RUTH - ACTUALIZACION
+
+Incluye:
+- Diseño romántico existente y galería de fotografías.
+- Cinco preguntas y cinco minijuegos configurados.
+- Pantalla inicial con botón para entrar y comenzar a escuchar la canción (los navegadores exigen interacción del usuario para reproducir audio con sonido).
+- Renovación de la URL firmada de la canción al cargar, usando song_path guardado en Supabase.
+- Simulación del administrador aislada del progreso guardado de Ruth.
+
+Para instalar:
+1. Descomprime el ZIP.
+2. Configura las variables VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY y VITE_ADMIN_EMAIL en un archivo .env local (no publiques ese archivo).
+3. Ejecuta: npm install
+4. Ejecuta: npm run build
+5. Sube los cambios a GitHub y deja que Render despliegue.
+
+IMPORTANTE: No se incluye .env, .git ni node_modules. El build no pudo verificarse en este entorno porque el node_modules incluido en el ZIP original carece del paquete opcional de Rollup para Linux; npm install debe reconstruir las dependencias en tu equipo.
