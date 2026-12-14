@@ -1,17 +1,28 @@
-MISION RUTH - ACTUALIZACION
+MISION RUTH — PAQUETE ACTUALIZADO
 
-Incluye:
-- Diseño romántico existente y galería de fotografías.
-- Cinco preguntas y cinco minijuegos configurados.
-- Pantalla inicial con botón para entrar y comenzar a escuchar la canción (los navegadores exigen interacción del usuario para reproducir audio con sonido).
-- Renovación de la URL firmada de la canción al cargar, usando song_path guardado en Supabase.
-- Simulación del administrador aislada del progreso guardado de Ruth.
+CAMBIOS INCLUIDOS
+- Se recupera una presentación romántica más elaborada: portada, carta con estilo de papelería, galería de recuerdos, recorrido de cinco misiones y colección de vales.
+- La pantalla de espera ahora muestra un sobre ilustrado. La apertura se calcula también con la hora de Perú; una respuesta `unlocked=false` de Supabase ya no mantiene bloqueada la página después del 14/12/2026 a las 00:00 (-05:00).
+- Se mantienen los cinco minijuegos: Snake, Pac-Man, salto, parejas y 2048. Se mejoran sus tarjetas, tableros, controles, efectos y adaptación móvil; Snake, Pac-Man y 2048 también aceptan flechas del teclado.
+- Tras ganar un minijuego, la pregunta queda desbloqueada y el progreso de juegos y respuestas se conserva.
+- La canción usa `song_path` para generar una URL firmada nueva al abrir la web, evitando depender de una URL firmada antigua. Para iniciar audio, la persona debe pulsar el botón de entrada o el control de sonido: los navegadores bloquean la reproducción automática con sonido sin interacción.
+- Se conserva la simulación desde el panel `/admin`; al salir de la simulación se recarga el panel para descartar el avance de prueba.
+- Se incluye la fotografía nueva `ruth-stitch-nuevo.jpg`.
 
-Para instalar:
+INSTALACIÓN Y DESPLIEGUE
 1. Descomprime el ZIP.
-2. Configura las variables VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY y VITE_ADMIN_EMAIL en un archivo .env local (no publiques ese archivo).
-3. Ejecuta: npm install
-4. Ejecuta: npm run build
-5. Sube los cambios a GitHub y deja que Render despliegue.
+2. En la carpeta del proyecto, crea `.env` copiando `.env.example` y completa `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` y `VITE_ADMIN_EMAIL`.
+3. Ejecuta `npm install`.
+4. Ejecuta `npm run build`.
+5. Si la compilación termina correctamente, sube los cambios a GitHub y deja que Render despliegue la rama configurada.
 
-IMPORTANTE: No se incluye .env, .git ni node_modules. El build no pudo verificarse en este entorno porque el node_modules incluido en el ZIP original carece del paquete opcional de Rollup para Linux; npm install debe reconstruir las dependencias en tu equipo.
+RENDER
+- Build Command: npm install && npm run build
+- Publish Directory: dist
+- Mantener la regla de rewrite SPA `/*` hacia `/index.html`.
+
+IMPORTANTE
+- Este paquete no contiene `.env`, claves privadas, `node_modules` ni el historial `.git`.
+- No publiques claves secretas ni claves `service_role` en GitHub. Solo debe usarse la clave pública anon en el frontend.
+- La reproducción de música necesita una acción explícita del usuario por las políticas del navegador.
+- El código JSX fue validado sintácticamente. No se pudo completar `npm run build` en el entorno de preparación porque el `node_modules` incluido en el ZIP de origen correspondía a Windows y faltaba el binario opcional de Rollup para Linux. Ejecuta `npm install` en tu Windows antes del commit; no reutilices `node_modules` del ZIP.
